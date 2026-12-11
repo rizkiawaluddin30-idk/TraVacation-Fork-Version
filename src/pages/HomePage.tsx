@@ -202,19 +202,6 @@ export function HomePage() {
             </AnimatePresence>
           </motion.div>
         </div>
-
-        <div className="hero-nav">
-          {heroSlides.map((slide, idx) => (
-            <button
-              key={slide.label}
-              type="button"
-              className={`hero-pill ${slideIndex === idx ? 'active' : ''}`}
-              onClick={() => setSlideIndex(idx)}
-            >
-              {slide.label}
-            </button>
-          ))}
-        </div>
       </section>
 
       <main className="container">

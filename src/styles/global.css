@@ -413,42 +413,6 @@ img {
   background-color: var(--bg-card);
 }
 
-.hero-nav {
-  position: absolute;
-  bottom: 24px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  z-index: 7;
-  padding: 0 12px;
-}
-
-.hero-pill {
-  position: relative;
-  overflow: hidden;
-  color: var(--text-soft);
-  font-size: 13px;
-  font-weight: 500;
-  cursor: pointer;
-  padding: 7px 16px;
-  background-color: rgba(11, 22, 40, 0.68);
-  backdrop-filter: blur(8px);
-  border: 1px solid var(--border-subtle);
-  border-radius: 999px;
-  transition: all 0.25s;
-  font-family: inherit;
-}
-
-.hero-pill.active,
-.hero-pill:hover {
-  background: var(--accent-gradient);
-  color: #ffffff;
-  border-color: transparent;
-}
-
 /* Trust Strip & How It Works */
 .trust-strip {
   display: grid;
