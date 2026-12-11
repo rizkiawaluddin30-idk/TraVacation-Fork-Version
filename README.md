@@ -1,6 +1,6 @@
 # TraVacation — Curated Open-Trip & Tour Guide Marketplace
 
-Platform kurasi paket wisata (**Open-Trip**) dan pemandu lokal (**Tour Guide**) di Indonesia, dibangun dengan **Vite + React + TypeScript** (tema *Dark Ocean Premium*).
+Platform kurasi paket wisata (**Open-Trip**) dan pemandu lokal (**Tour Guide**) di Indonesia, dibangun dengan **Vite + React + TypeScript**
 
 > Proyek ini merupakan hasil refactor terstruktur dari tugas kuliah Pemrograman Web (PHP + MySQL). Kode asli versi kuliah tetap tersimpan pada tag [`v1-legacy`](../../tree/v1-legacy).
 
