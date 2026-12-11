@@ -1,27 +1,91 @@
-import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import {
+  Bus,
+  ChevronLeft,
+  ChevronRight,
+  Compass,
+  Heart,
+  MapPin,
+  Search,
+  Star,
+  Users,
+} from 'lucide-react';
 import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
 import { heroSlides } from '../data/heroSlides';
 import { formatRupiah, packages } from '../data/packages';
-import { cities } from '../data/cities';
+import { cities, destinations } from '../data/cities';
 import { getTransportByCity, transportCities } from '../data/transport';
+import { useTravelStore } from '../context/TravelStoreContext';
 
 export function HomePage() {
+  const navigate = useNavigate();
+  const { isWishlisted, toggleWishlist } = useTravelStore();
+
   const [slideIndex, setSlideIndex] = useState(0);
   const [pkgIndex, setPkgIndex] = useState(0);
   const [selectedCity, setSelectedCity] = useState<string>('Jakarta');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [searchFocused, setSearchFocused] = useState(false);
 
   useEffect(() => {
     const timer = window.setInterval(() => {
       setSlideIndex((prev) => (prev + 1) % heroSlides.length);
-    }, 4000);
+    }, 4500);
     return () => window.clearInterval(timer);
   }, []);
 
+  const searchResults = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return [];
+    const matchedPackages = packages
+      .filter(
+        (p) =>
+          p.title.toLowerCase().includes(q) || p.city.toLowerCase().includes(q)
+      )
+      .map((p) => ({
+        label: p.title,
+        sub: `Paket · ${p.city}`,
+        to: `/paket/${p.slug}`,
+      }));
+    const matchedCities = cities
+      .filter(
+        (c) =>
+          c.name.toLowerCase().includes(q) ||
+          c.province.toLowerCase().includes(q)
+      )
+      .map((c) => ({
+        label: c.name,
+        sub: `Kota · ${c.province}`,
+        to: `/kota/${c.slug}`,
+      }));
+    const matchedDestinations = destinations
+      .filter((d) => d.name.toLowerCase().includes(q))
+      .map((d) => {
+        const city = cities.find((c) => c.id === d.cityId);
+        return {
+          label: d.name,
+          sub: `Destinasi · ${city?.name ?? ''}`,
+          to: city ? `/kota/${city.slug}` : '/peta',
+        };
+      });
+    return [...matchedPackages, ...matchedCities, ...matchedDestinations].slice(
+      0,
+      6
+    );
+  }, [searchQuery]);
+
   const maxPkgIndex = Math.max(0, packages.length - 3);
   const cityTransports = getTransportByCity(selectedCity);
+
+  const handleSearchSubmit = () => {
+    if (searchResults.length > 0) {
+      navigate(searchResults[0].to);
+    } else if (searchQuery.trim()) {
+      navigate(`/peta?q=${encodeURIComponent(searchQuery.trim())}`);
+    }
+  };
 
   return (
     <>
@@ -40,6 +104,59 @@ export function HomePage() {
           ))}
         </div>
 
+        <div className="hero-content">
+          <div className="hero-eyebrow">
+            <Compass size={15} /> Jelajah Nusantara ·{' '}
+            {heroSlides[slideIndex].label}
+          </div>
+          <h1 className="hero-title">
+            Jelajahi Keindahan Indonesia Tanpa Ribet
+          </h1>
+          <p className="hero-subtitle">
+            Temukan paket wisata kurasi, rekomendasi transportasi lokal, tour
+            guide terpercaya, dan kalkulator biaya perjalanan dalam satu tempat.
+          </p>
+
+          <div className="hero-search-wrap">
+            <div className="hero-search-box">
+              <Search size={18} color="#94a3b8" />
+              <input
+                type="text"
+                value={searchQuery}
+                onFocus={() => setSearchFocused(true)}
+                onBlur={() => setTimeout(() => setSearchFocused(false), 180)}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                onKeyDown={(e) => e.key === 'Enter' && handleSearchSubmit()}
+                placeholder="Cari destinasi, kota, atau paket (mis. Bali, Komodo, Bromo)..."
+              />
+              <button
+                type="button"
+                className="btn-primary"
+                onClick={handleSearchSubmit}
+              >
+                Cari
+              </button>
+            </div>
+
+            {searchFocused && searchResults.length > 0 && (
+              <div className="hero-search-dropdown">
+                {searchResults.map((item) => (
+                  <Link
+                    key={`${item.to}-${item.label}`}
+                    to={item.to}
+                    className="hero-search-item"
+                  >
+                    <strong>{item.label}</strong>
+                    <span style={{ fontSize: 12, color: '#94a3b8' }}>
+                      {item.sub}
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+
         <div className="hero-nav">
           {heroSlides.map((slide, idx) => (
             <button
@@ -55,8 +172,56 @@ export function HomePage() {
       </section>
 
       <main className="container">
+        <section className="stats-strip">
+          <div className="stat-card">
+            <div className="stat-icon">
+              <MapPin size={20} />
+            </div>
+            <div>
+              <div className="stat-value">5 Kota</div>
+              <div className="stat-label">Destinasi Populer</div>
+            </div>
+          </div>
+          <div className="stat-card">
+            <div className="stat-icon">
+              <Compass size={20} />
+            </div>
+            <div>
+              <div className="stat-value">15+ Spot</div>
+              <div className="stat-label">Paket & Wisata Kurasi</div>
+            </div>
+          </div>
+          <div className="stat-card">
+            <div className="stat-icon">
+              <Bus size={20} />
+            </div>
+            <div>
+              <div className="stat-value">26+ Moda</div>
+              <div className="stat-label">Panduan Transportasi</div>
+            </div>
+          </div>
+          <div className="stat-card">
+            <div className="stat-icon">
+              <Users size={20} />
+            </div>
+            <div>
+              <div className="stat-value">10 Guide</div>
+              <div className="stat-label">Pemandu Lokal Resmi</div>
+            </div>
+          </div>
+        </section>
+
         <section className="section-block">
-          <h2 className="section-title">Rekomendasi</h2>
+          <div className="section-header">
+            <div>
+              <h2 className="section-title">Rekomendasi Paket Wisata</h2>
+              <p className="section-subtitle">
+                Pengalaman pilihan lengkap dengan itinerary, fasilitas, dan
+                pemesanan instan.
+              </p>
+            </div>
+          </div>
+
           <div className="carousel-wrapper">
             <div className="carousel-viewport">
               <div
@@ -65,20 +230,58 @@ export function HomePage() {
                   transform: `translateX(-${pkgIndex * (100 / 3)}%)`,
                 }}
               >
-                {packages.map((pkg) => (
-                  <div className="package-card" key={pkg.slug}>
-                    <Link to={`/paket/${pkg.slug}`} className="package-card-inner">
-                      <img src={pkg.image} alt={pkg.title} />
-                      <div className="package-card-body">
-                        <h3>{pkg.title}</h3>
-                        <p>{pkg.summary}</p>
-                        <span className="package-price">
-                          Mulai dari : {formatRupiah(pkg.price)}
-                        </span>
+                {packages.map((pkg) => {
+                  const wishId = `pkg:${pkg.slug}`;
+                  const saved = isWishlisted(wishId);
+                  return (
+                    <div className="package-card" key={pkg.slug}>
+                      <div className="package-card-inner">
+                        <div className="package-img-wrap">
+                          <Link to={`/paket/${pkg.slug}`}>
+                            <img src={pkg.image} alt={pkg.title} />
+                          </Link>
+                          <span className="card-badge">{pkg.badge}</span>
+                          <button
+                            type="button"
+                            className={`wishlist-btn ${saved ? 'active' : ''}`}
+                            aria-label="Simpan ke Wishlist"
+                            onClick={() => toggleWishlist(wishId)}
+                          >
+                            <Heart
+                              size={16}
+                              fill={saved ? 'currentColor' : 'none'}
+                            />
+                          </button>
+                        </div>
+
+                        <Link
+                          to={`/paket/${pkg.slug}`}
+                          className="package-card-body"
+                        >
+                          <div className="package-meta-row">
+                            <span>
+                              {pkg.city} · {pkg.duration}
+                            </span>
+                            <span className="rating-pill">
+                              <Star size={13} fill="currentColor" />{' '}
+                              {pkg.rating}
+                            </span>
+                          </div>
+                          <h3>{pkg.title}</h3>
+                          <p>{pkg.summary}</p>
+                          <div className="package-price-row">
+                            <span className="package-price">
+                              {formatRupiah(pkg.price)}
+                            </span>
+                            <span style={{ fontSize: 12, color: '#94a3b8' }}>
+                              Lihat Detail →
+                            </span>
+                          </div>
+                        </Link>
                       </div>
-                    </Link>
-                  </div>
-                ))}
+                    </div>
+                  );
+                })}
               </div>
             </div>
 
@@ -104,7 +307,19 @@ export function HomePage() {
         </section>
 
         <section className="section-block">
-          <h2 className="section-title">Rekomendasi Transportasi</h2>
+          <div className="section-header">
+            <div>
+              <h2 className="section-title">Rekomendasi Transportasi</h2>
+              <p className="section-subtitle">
+                Pilih kota tujuan untuk melihat opsi transportasi umum dan sewa
+                kendaraan.
+              </p>
+            </div>
+            <Link to="/transportasi" className="btn-secondary">
+              Lihat Detail Transportasi →
+            </Link>
+          </div>
+
           <div className="city-tabs">
             {transportCities.map((city) => (
               <button
@@ -132,27 +347,40 @@ export function HomePage() {
               </div>
             ))}
           </div>
-
-          <div className="more-wrap">
-            <Link to="/transportasi" className="btn-secondary">
-              Lihat Detail Transportasi
-            </Link>
-          </div>
         </section>
 
         <section className="section-block">
-          <h2 className="section-title">Destinasi Pilihan</h2>
+          <div className="section-header">
+            <div>
+              <h2 className="section-title">Destinasi Pilihan</h2>
+              <p className="section-subtitle">
+                Eksplorasi panduan kota, spot wisata, kuliner, dan tour guide
+                lokal.
+              </p>
+            </div>
+          </div>
+
           <div className="cities-grid">
-            {cities.map((city) => (
-              <Link
-                to={`/kota/${city.slug}`}
-                className="city-portrait-card"
-                key={city.slug}
-              >
-                <img src={city.image} alt={city.name} />
-                <div className="city-portrait-label">{city.shortName}</div>
-              </Link>
-            ))}
+            {cities.map((city) => {
+              const count = destinations.filter(
+                (d) => d.cityId === city.id
+              ).length;
+              return (
+                <Link
+                  to={`/kota/${city.slug}`}
+                  className="city-portrait-card"
+                  key={city.slug}
+                >
+                  <img src={city.image} alt={city.name} />
+                  <div className="city-portrait-label">
+                    <strong>{city.shortName}</strong>
+                    <span>
+                      {city.province} · {count} Destinasi
+                    </span>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
         </section>
       </main>

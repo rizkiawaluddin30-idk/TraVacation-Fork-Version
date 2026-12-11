@@ -1,17 +1,20 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
   Calculator,
   ChevronDown,
+  Heart,
   HelpCircle,
   LogOut,
   MapPin,
   Menu,
   MessageCircle,
+  Ticket,
   User as UserIcon,
   X,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { useTravelStore } from '../context/TravelStoreContext';
 
 interface NavbarProps {
   transparent?: boolean;
@@ -19,7 +22,9 @@ interface NavbarProps {
 
 export function Navbar({ transparent = false }: NavbarProps) {
   const { user, logout } = useAuth();
+  const { wishlist } = useTravelStore();
   const navigate = useNavigate();
+  const location = useLocation();
   const [scrolled, setScrolled] = useState(false);
   const [supportOpen, setSupportOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
@@ -27,7 +32,7 @@ export function Navbar({ transparent = false }: NavbarProps) {
   const navRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 10);
+    const onScroll = () => setScrolled(window.scrollY > 16);
     window.addEventListener('scroll', onScroll);
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
@@ -119,18 +124,32 @@ export function Navbar({ transparent = false }: NavbarProps) {
 
           <Link
             to="/peta"
-            className="nav-link"
+            className={`nav-link ${location.pathname === '/peta' ? 'active' : ''}`}
             onClick={() => setMobileOpen(false)}
           >
-            Peta <MapPin size={16} />
+            <MapPin size={16} /> Peta
           </Link>
 
           <Link
             to="/kalkulator"
-            className="nav-link"
+            className={`nav-link ${
+              location.pathname === '/kalkulator' ? 'active' : ''
+            }`}
             onClick={() => setMobileOpen(false)}
           >
-            Kalkulator Wisata <Calculator size={16} />
+            <Calculator size={16} /> Kalkulator Wisata
+          </Link>
+
+          <Link
+            to={user ? '/profil?tab=wishlist' : '/login'}
+            className="icon-badge-btn"
+            title="Wishlist Saya"
+            onClick={() => setMobileOpen(false)}
+          >
+            <Heart size={17} />
+            {wishlist.length > 0 && (
+              <span className="icon-badge-count">{wishlist.length}</span>
+            )}
           </Link>
 
           {user ? (
@@ -151,14 +170,34 @@ export function Navbar({ transparent = false }: NavbarProps) {
               {userMenuOpen && (
                 <div className="dropdown-menu right">
                   <Link
-                    to="/profil"
+                    to="/profil?tab=bookings"
                     className="dropdown-item"
                     onClick={() => {
                       setUserMenuOpen(false);
                       setMobileOpen(false);
                     }}
                   >
-                    <UserIcon size={16} /> Edit Profil
+                    <Ticket size={16} /> Pesanan Saya
+                  </Link>
+                  <Link
+                    to="/profil?tab=wishlist"
+                    className="dropdown-item"
+                    onClick={() => {
+                      setUserMenuOpen(false);
+                      setMobileOpen(false);
+                    }}
+                  >
+                    <Heart size={16} /> Wishlist ({wishlist.length})
+                  </Link>
+                  <Link
+                    to="/profil?tab=settings"
+                    className="dropdown-item"
+                    onClick={() => {
+                      setUserMenuOpen(false);
+                      setMobileOpen(false);
+                    }}
+                  >
+                    <UserIcon size={16} /> Pengaturan Akun
                   </Link>
                   <button
                     type="button"
@@ -179,10 +218,10 @@ export function Navbar({ transparent = false }: NavbarProps) {
               >
                 Login
               </Link>
-              <span>|</span>
               <Link
                 to="/signup"
-                className="nav-link"
+                className="btn-primary"
+                style={{ padding: '8px 14px', fontSize: 13 }}
                 onClick={() => setMobileOpen(false)}
               >
                 Signup
