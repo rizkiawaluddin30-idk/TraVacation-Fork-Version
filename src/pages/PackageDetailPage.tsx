@@ -176,7 +176,7 @@ export function PackageDetailPage() {
             </div>
 
             <div>
-              <h1 style={{ margin: '0 0 12px', fontSize: 30 }}>{pkg.title}</h1>
+              <h1 className="font-editorial" style={{ margin: '0 0 12px', fontSize: 34 }}>{pkg.title}</h1>
               <div
                 style={{
                   display: 'flex',
@@ -207,9 +207,13 @@ export function PackageDetailPage() {
             </div>
 
             <div className="content-card">
-              <h2 style={{ marginTop: 0 }}>Tentang Pengalaman Ini</h2>
-              {pkg.editorialIntro.map((para) => (
-                <p key={para} style={{ color: '#cbd5e1' }}>
+              <h2 className="font-editorial" style={{ marginTop: 0 }}>Tentang Pengalaman Ini</h2>
+              {pkg.editorialIntro.map((para, idx) => (
+                <p
+                  key={para}
+                  className={idx === 0 ? 'editorial-lead' : undefined}
+                  style={{ color: '#cbd5e1' }}
+                >
                   {para}
                 </p>
               ))}

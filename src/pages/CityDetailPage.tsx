@@ -128,7 +128,7 @@ export function CityDetailPage() {
             >
               {city.province}
             </span>
-            <h1 style={{ margin: '0 0 8px', fontSize: 32 }}>{city.name}</h1>
+            <h1 className="font-editorial" style={{ margin: '0 0 8px', fontSize: 34 }}>{city.name}</h1>
             <p style={{ margin: '0 0 12px', color: '#bae6fd', fontWeight: 500 }}>
               {city.tagline}
             </p>

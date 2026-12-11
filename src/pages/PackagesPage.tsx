@@ -44,7 +44,7 @@ export function PackagesPage() {
       <Navbar />
       <main className="page-main container">
         <div style={{ marginBottom: 24 }}>
-          <h1 style={{ margin: '0 0 6px' }}>Katalog Paket Open-Trip</h1>
+          <h1 className="font-editorial" style={{ margin: '0 0 6px', fontSize: 34 }}>Katalog Paket Open-Trip</h1>
           <p style={{ color: '#94a3b8', margin: 0 }}>
             Pilih paket wisata terkurasi lengkap dengan jadwal, kuota, dan
             pemandu lokal.
