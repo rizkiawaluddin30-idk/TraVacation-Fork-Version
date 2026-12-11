@@ -170,6 +170,7 @@ export function ProfilePage() {
                       <h3 style={{ margin: '2px 0' }}>{bk.title}</h3>
                       <div style={{ fontSize: 13, color: '#94a3b8' }}>
                         {bk.subtitle} · Tanggal: {bk.date} · {bk.guests} orang
+                        {bk.paymentMethod ? ` · ${bk.paymentMethod}` : ''}
                       </div>
                     </div>
                   </div>

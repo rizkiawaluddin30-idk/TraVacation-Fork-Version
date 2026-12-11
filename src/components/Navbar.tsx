@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
-  Calculator,
   ChevronDown,
+  Compass,
   Heart,
   HelpCircle,
+  Home,
   LogOut,
   MapPin,
   Menu,
@@ -123,21 +124,27 @@ export function Navbar({ transparent = false }: NavbarProps) {
           </div>
 
           <Link
+            to="/"
+            className={`nav-link ${location.pathname === '/' ? 'active' : ''}`}
+            onClick={() => setMobileOpen(false)}
+          >
+            <Home size={16} /> Beranda
+          </Link>
+
+          <Link
+            to="/paket"
+            className={`nav-link ${location.pathname === '/paket' ? 'active' : ''}`}
+            onClick={() => setMobileOpen(false)}
+          >
+            <Compass size={16} /> Paket Wisata
+          </Link>
+
+          <Link
             to="/peta"
             className={`nav-link ${location.pathname === '/peta' ? 'active' : ''}`}
             onClick={() => setMobileOpen(false)}
           >
-            <MapPin size={16} /> Peta
-          </Link>
-
-          <Link
-            to="/kalkulator"
-            className={`nav-link ${
-              location.pathname === '/kalkulator' ? 'active' : ''
-            }`}
-            onClick={() => setMobileOpen(false)}
-          >
-            <Calculator size={16} /> Kalkulator Wisata
+            <MapPin size={16} /> Peta Trip
           </Link>
 
           <Link

@@ -14,6 +14,7 @@ export interface Booking {
   totalPrice: number;
   customerName: string;
   customerEmail: string;
+  paymentMethod?: string;
   notes?: string;
   status: 'confirmed' | 'cancelled';
   createdAt: string;

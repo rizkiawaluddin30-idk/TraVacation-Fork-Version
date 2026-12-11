@@ -34,9 +34,8 @@ export function Footer() {
             <h4 style={{ margin: '0 0 12px', fontSize: 15 }}>Jelajahi</h4>
             <div className="footer-links">
               <Link to="/">Beranda</Link>
-              <Link to="/peta">Peta Interaktif</Link>
-              <Link to="/transportasi">Detail Transportasi</Link>
-              <Link to="/kalkulator">Kalkulator Wisata</Link>
+              <Link to="/paket">Paket Wisata</Link>
+              <Link to="/peta">Peta Trip</Link>
             </div>
           </div>
 

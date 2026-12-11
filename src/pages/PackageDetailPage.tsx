@@ -11,6 +11,7 @@ import {
   Plus,
   Star,
   Ticket,
+  Users,
   XCircle,
 } from 'lucide-react';
 import { Navbar } from '../components/Navbar';
@@ -48,6 +49,7 @@ export function PackageDetailPage() {
     user ? `${user.firstName} ${user.lastName}` : ''
   );
   const [customerEmail, setCustomerEmail] = useState(user?.email ?? '');
+  const [paymentMethod, setPaymentMethod] = useState('QRIS');
   const [confirmedBooking, setConfirmedBooking] = useState<Booking | null>(
     null
   );
@@ -115,6 +117,7 @@ export function PackageDetailPage() {
       totalPrice,
       customerName: customerName.trim() || 'Traveler',
       customerEmail: customerEmail.trim() || 'guest@travacation.id',
+      paymentMethod,
     });
     setConfirmedBooking(booking);
   };
@@ -196,6 +199,9 @@ export function PackageDetailPage() {
                 </span>
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
                   <Calendar size={15} color="#38bdf8" /> Terbaik: {pkg.bestTime}
+                </span>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: '#10b981' }}>
+                  <Users size={15} /> Tersisa {pkg.quotaLeft} slot
                 </span>
               </div>
             </div>
@@ -299,6 +305,20 @@ export function PackageDetailPage() {
                   ))}
                 </ul>
               </div>
+            </div>
+
+            <div className="content-card">
+              <h2 style={{ marginTop: 0 }}>Akses Menuju Meeting Point</h2>
+              <p style={{ margin: '0 0 10px', fontSize: 14, color: '#38bdf8' }}>
+                <strong>Titik Kumpul:</strong> {pkg.meetingPoint}
+              </p>
+              <ul style={{ margin: 0, paddingLeft: 18, color: '#cbd5e1', fontSize: 14 }}>
+                {pkg.accessToMeetingPoint.map((tip) => (
+                  <li key={tip} style={{ marginBottom: 6 }}>
+                    {tip}
+                  </li>
+                ))}
+              </ul>
             </div>
 
             <div className="content-card">
@@ -542,6 +562,27 @@ export function PackageDetailPage() {
                     value={customerEmail}
                     onChange={(e) => setCustomerEmail(e.target.value)}
                   />
+                </div>
+
+                <div>
+                  <label
+                    style={{ display: 'block', fontSize: 13, marginBottom: 6 }}
+                  >
+                    Metode Pembayaran (Simulasi)
+                  </label>
+                  <select
+                    className="input-field"
+                    value={paymentMethod}
+                    onChange={(e) => setPaymentMethod(e.target.value)}
+                  >
+                    <option value="QRIS">QRIS (Instan)</option>
+                    <option value="Virtual Account (BCA / Mandiri)">
+                      Virtual Account (BCA / Mandiri)
+                    </option>
+                    <option value="E-Wallet (GoPay / OVO)">
+                      E-Wallet (GoPay / OVO)
+                    </option>
+                  </select>
                 </div>
 
                 <div

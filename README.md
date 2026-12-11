@@ -1,22 +1,25 @@
-# TraVacation (Fork & Refactor Edition)
+# TraVacation — Curated Open-Trip & Tour Guide Marketplace
 
-Portal informasi wisata Indonesia yang awalnya dibuat sebagai tugas kuliah Pemrograman Web (PHP + MySQL), kini di-refactor menjadi aplikasi **Vite + React + TypeScript** yang responsif, ringan, dan siap di-deploy ke GitHub Pages — tanpa menghilangkan tampilan dark-navy dan fitur intinya.
+Platform kurasi paket wisata (**Open-Trip**) dan pemandu lokal (**Tour Guide**) di Indonesia, dibangun dengan **Vite + React + TypeScript** (tema *Dark Ocean Premium*).
 
-## Before vs After
+> Proyek ini merupakan hasil refactor terstruktur dari tugas kuliah Pemrograman Web (PHP + MySQL). Kode asli versi kuliah tetap tersimpan pada tag [`v1-legacy`](../../tree/v1-legacy).
 
-- **Versi Kuliah (`v1-legacy` tag):** 26+ file `.php` dengan CSS/JS inline yang di-copy-paste di tiap halaman, 5 file `dw*.php` duplikat per kota, 5 file paket wisata duplikat, gambar `home4.jpg` 5,2 MB, dan layout dengan margin hardcoded (`225px` / `550px`).
-- **Versi Refactor (`main`):** Single-Page Application berbasis komponen React + TypeScript, data terstruktur di `src/data/`, aset gambar terkompresi di `public/assets/`, peta interaktif menggunakan **Leaflet**, serta simulasi autentikasi berbasis `localStorage`.
+## Business Process Model (BPM)
 
-> Untuk melihat kode asli tugas kuliahnya, cek tag [`v1-legacy`](../../tree/v1-legacy).
+1. **Discovery:** Traveler mencari dan memfilter paket open-trip di Katalog Paket (`/paket`), halaman Kota (`/kota/:slug`), atau Peta Trip (`/peta`).
+2. **Evaluasi:** Membaca artikel editorial, itinerary harian, fasilitas *Include/Exclude*, akses menuju *Meeting Point*, serta ulasan traveler lain.
+3. **Pemesanan:** Memilih tanggal keberangkatan, jumlah peserta, kode promo (`SIGMA10` / `LIBURAN20`), dan metode pembayaran simulasi.
+4. **Konfirmasi & E-Ticket:** Pesanan tersimpan di `localStorage` dengan kode booking (`TV-2026-XXXX`) dan dapat dikelola di **Profil → Pesanan Saya**.
+5. **Pasca-Trip:** Traveler dapat menulis ulasan & rating pada paket wisata atau membatalkan pesanan yang belum berjalan.
 
-## Fitur Utama
+## Use Case Utama
 
-- **Beranda:** Hero slider otomatis, carousel paket wisata rekomendasi, tab rekomendasi transportasi per kota, dan grid destinasi pilihan.
-- **Detail Paket & Kota:** Halaman dinamis `/paket/:slug` dan `/kota/:slug` lengkap dengan daftar tour guide.
-- **Peta Interaktif (`/peta`):** Peta Leaflet dengan pencarian lokasi dan filter kategori (*Destinasi Wisata*, *Hotel*, *Restoran*).
-- **Kalkulator Wisata (`/kalkulator`):** Hitung estimasi kebutuhan & biaya BBM untuk Motor (30 km/L) atau Mobil (10 km/L).
-- **Support:** Halaman **FAQ** accordion dan **Help Center** chat interaktif.
-- **Akun & Profil:** Login, Signup, Edit Profil (termasuk upload foto), dan Hapus Akun (simulasi `localStorage`, akun demo: `demo@travacation.id` / `demo1234`).
+- **UC-01 Eksplorasi & Filter Katalog Paket** (`/paket`, `/peta`)
+- **UC-02 Detail Paket & Panduan Kota + Tour Guide** (`/paket/:slug`, `/kota/:slug`)
+- **UC-03 Pemesanan Paket & Tour Guide + E-Ticket** (`localStorage`)
+- **UC-04 Kelola Pesanan, Wishlist & Profil** (`/profil`)
+- **UC-05 Ulasan & Rating Traveler** (`/paket/:slug`)
+- **UC-06 Bantuan (FAQ & Help Center)** (`/faq`, `/help-center`)
 
 ## Menjalankan Secara Lokal
 
@@ -31,4 +34,4 @@ npm run dev
 npm run build
 ```
 
-Workflow GitHub Actions sudah tersedia di `.github/workflows/deploy.yml` untuk auto-deploy ke GitHub Pages setiap kali push ke branch `main`.
+Auto-deploy ke GitHub Pages dikonfigurasi melalui `.github/workflows/deploy.yml` setiap kali push ke branch `main`.

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
-  Bus,
+  CalendarCheck,
   ChevronLeft,
   ChevronRight,
   Compass,
@@ -9,6 +9,7 @@ import {
   MapPin,
   Search,
   Star,
+  Ticket,
   Users,
 } from 'lucide-react';
 import { Navbar } from '../components/Navbar';
@@ -16,7 +17,6 @@ import { Footer } from '../components/Footer';
 import { heroSlides } from '../data/heroSlides';
 import { formatRupiah, packages } from '../data/packages';
 import { cities, destinations } from '../data/cities';
-import { getTransportByCity, transportCities } from '../data/transport';
 import { useTravelStore } from '../context/TravelStoreContext';
 
 export function HomePage() {
@@ -25,7 +25,6 @@ export function HomePage() {
 
   const [slideIndex, setSlideIndex] = useState(0);
   const [pkgIndex, setPkgIndex] = useState(0);
-  const [selectedCity, setSelectedCity] = useState<string>('Jakarta');
   const [searchQuery, setSearchQuery] = useState('');
   const [searchFocused, setSearchFocused] = useState(false);
 
@@ -77,7 +76,6 @@ export function HomePage() {
   }, [searchQuery]);
 
   const maxPkgIndex = Math.max(0, packages.length - 3);
-  const cityTransports = getTransportByCity(selectedCity);
 
   const handleSearchSubmit = () => {
     if (searchResults.length > 0) {
@@ -175,6 +173,15 @@ export function HomePage() {
         <section className="stats-strip">
           <div className="stat-card">
             <div className="stat-icon">
+              <Compass size={20} />
+            </div>
+            <div>
+              <div className="stat-value">5 Paket</div>
+              <div className="stat-label">Open-Trip Terkurasi</div>
+            </div>
+          </div>
+          <div className="stat-card">
+            <div className="stat-icon">
               <MapPin size={20} />
             </div>
             <div>
@@ -184,29 +191,20 @@ export function HomePage() {
           </div>
           <div className="stat-card">
             <div className="stat-icon">
-              <Compass size={20} />
-            </div>
-            <div>
-              <div className="stat-value">15+ Spot</div>
-              <div className="stat-label">Paket & Wisata Kurasi</div>
-            </div>
-          </div>
-          <div className="stat-card">
-            <div className="stat-icon">
-              <Bus size={20} />
-            </div>
-            <div>
-              <div className="stat-value">26+ Moda</div>
-              <div className="stat-label">Panduan Transportasi</div>
-            </div>
-          </div>
-          <div className="stat-card">
-            <div className="stat-icon">
               <Users size={20} />
             </div>
             <div>
               <div className="stat-value">10 Guide</div>
               <div className="stat-label">Pemandu Lokal Resmi</div>
+            </div>
+          </div>
+          <div className="stat-card">
+            <div className="stat-icon">
+              <Star size={20} />
+            </div>
+            <div>
+              <div className="stat-value">4.8 ★</div>
+              <div className="stat-label">Kepuasan Traveler</div>
             </div>
           </div>
         </section>
@@ -220,6 +218,9 @@ export function HomePage() {
                 pemesanan instan.
               </p>
             </div>
+            <Link to="/paket" className="btn-secondary">
+              Lihat Semua Paket →
+            </Link>
           </div>
 
           <div className="carousel-wrapper">
@@ -309,43 +310,58 @@ export function HomePage() {
         <section className="section-block">
           <div className="section-header">
             <div>
-              <h2 className="section-title">Rekomendasi Transportasi</h2>
+              <h2 className="section-title">Cara Kerja Open-Trip</h2>
               <p className="section-subtitle">
-                Pilih kota tujuan untuk melihat opsi transportasi umum dan sewa
-                kendaraan.
+                Tiga langkah mudah merencanakan liburan bersama TraVacation.
               </p>
             </div>
-            <Link to="/transportasi" className="btn-secondary">
-              Lihat Detail Transportasi →
-            </Link>
           </div>
 
-          <div className="city-tabs">
-            {transportCities.map((city) => (
-              <button
-                key={city}
-                type="button"
-                className={`city-tab ${selectedCity === city ? 'active' : ''}`}
-                onClick={() => setSelectedCity(city)}
-              >
-                {city}
-              </button>
-            ))}
-          </div>
-
-          <div className="transport-grid">
-            {cityTransports.map((item) => (
-              <div className="transport-card" key={`${selectedCity}-${item.id}`}>
-                <img src={item.photo} alt={item.name} />
-                <div>
-                  <h4>{item.name}</h4>
-                  <span>
-                    {item.type} ·{' '}
-                    {item.price === 0 ? 'Gratis' : formatRupiah(item.price)}
-                  </span>
-                </div>
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
+              gap: 18,
+            }}
+          >
+            <div className="content-card">
+              <div className="stat-icon" style={{ marginBottom: 12 }}>
+                <CalendarCheck size={20} />
               </div>
-            ))}
+              <h3 style={{ margin: '0 0 6px', fontSize: 17 }}>
+                1. Pilih Paket & Jadwal
+              </h3>
+              <p style={{ margin: 0, fontSize: 14, color: '#94a3b8' }}>
+                Bandingkan itinerary, cek sisa kuota, dan pilih tanggal
+                keberangkatan yang sesuai.
+              </p>
+            </div>
+
+            <div className="content-card">
+              <div className="stat-icon" style={{ marginBottom: 12 }}>
+                <Ticket size={20} />
+              </div>
+              <h3 style={{ margin: '0 0 6px', fontSize: 17 }}>
+                2. Pesan & Terima E-Ticket
+              </h3>
+              <p style={{ margin: 0, fontSize: 14, color: '#94a3b8' }}>
+                Gunakan kode promo, pilih metode pembayaran, dan simpan E-Ticket
+                langsung di Pesanan Saya.
+              </p>
+            </div>
+
+            <div className="content-card">
+              <div className="stat-icon" style={{ marginBottom: 12 }}>
+                <Users size={20} />
+              </div>
+              <h3 style={{ margin: '0 0 6px', fontSize: 17 }}>
+                3. Berangkat Bersama Guide
+              </h3>
+              <p style={{ margin: 0, fontSize: 14, color: '#94a3b8' }}>
+                Ikuti panduan akses menuju Meeting Point dan nikmati perjalanan
+                bersama pemandu lokal.
+              </p>
+            </div>
           </div>
         </section>
 

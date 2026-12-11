@@ -13,8 +13,8 @@ interface ChatMessage {
 const QUICK_REPLIES = [
   'Kode promo aktif?',
   'Cara pesan paket',
-  'Rekomendasi Bali',
-  'Cara pakai kalkulator',
+  'Info meeting point',
+  'Cara batalkan pesanan',
 ];
 
 function generateBotResponse(message: string): string {
@@ -23,13 +23,13 @@ function generateBotResponse(message: string): string {
     return 'Kamu bisa pakai kode SIGMA10 (diskon 10%) atau LIBURAN20 (diskon 20%) di halaman detail paket wisata!';
   }
   if (lower.includes('pesan') || lower.includes('booking')) {
-    return 'Pilih paket wisata di Beranda, tentukan tanggal & jumlah peserta, lalu klik "Pesan Sekarang". E-Ticket langsung tersimpan di menu Pesanan Saya.';
+    return 'Pilih paket wisata di menu Paket Wisata, tentukan tanggal & jumlah peserta, lalu klik "Pesan Sekarang". E-Ticket langsung tersimpan di menu Pesanan Saya.';
   }
-  if (lower.includes('bali')) {
-    return 'Untuk Bali, kami rekomendasikan paket Desa Budaya Dewata atau kunjungi halaman Kota Bali untuk melihat Pantai Pandawa, Uluwatu, dan Tour Guide lokal.';
+  if (lower.includes('meeting') || lower.includes('kumpul')) {
+    return 'Setiap halaman detail paket memiliki bagian "Akses Menuju Meeting Point" lengkap dengan panduan transportasi menuju titik kumpul.';
   }
-  if (lower.includes('kalkulator') || lower.includes('bensin')) {
-    return 'Buka menu Kalkulator Wisata di navigasi atas untuk menghitung estimasi BBM maupun budget liburan lengkap.';
+  if (lower.includes('batal') || lower.includes('cancel')) {
+    return 'Untuk membatalkan pesanan, buka menu Profil → Pesanan Saya lalu klik tombol "Batalkan".';
   }
   if (lower.includes('halo') || lower.includes('hai')) {
     return 'Halo! Ada yang bisa saya bantu untuk rencana liburanmu?';

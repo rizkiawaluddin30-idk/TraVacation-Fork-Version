@@ -3,22 +3,19 @@ import { Link, useSearchParams } from 'react-router-dom';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import {
-  Calculator,
   Camera,
+  Compass,
   Home,
-  Hotel,
   MapPin,
   Search,
-  Utensils,
 } from 'lucide-react';
 import { MapPlace, mapPlaces, PlaceCategory } from '../data/mapPlaces';
 
 type FilterType = 'all' | PlaceCategory;
 
 const categoryColors: Record<PlaceCategory, string> = {
-  wisata: '#0ea5e9',
-  hotel: '#10b981',
-  restoran: '#f59e0b',
+  paket: '#0ea5e9',
+  destinasi: '#10b981',
 };
 
 export function MapPage() {
@@ -137,8 +134,8 @@ export function MapPage() {
             <Link to="/" title="Beranda" className="icon-badge-btn">
               <Home size={17} />
             </Link>
-            <Link to="/kalkulator" title="Kalkulator" className="icon-badge-btn">
-              <Calculator size={17} />
+            <Link to="/paket" title="Paket Wisata" className="icon-badge-btn">
+              <Compass size={17} />
             </Link>
           </div>
         </div>
@@ -169,9 +166,8 @@ export function MapPage() {
             {(
               [
                 { key: 'all', label: 'Semua', icon: null },
-                { key: 'wisata', label: 'Wisata', icon: <Camera size={13} /> },
-                { key: 'hotel', label: 'Hotel', icon: <Hotel size={13} /> },
-                { key: 'restoran', label: 'Restoran', icon: <Utensils size={13} /> },
+                { key: 'paket', label: 'Paket Trip', icon: <Compass size={13} /> },
+                { key: 'destinasi', label: 'Destinasi Kota', icon: <Camera size={13} /> },
               ] as const
             ).map((pill) => (
               <button

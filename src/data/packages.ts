@@ -9,6 +9,9 @@ export interface ItineraryStep {
 export interface TravelPackage {
   slug: string;
   title: string;
+  category: 'Pantai' | 'Gunung' | 'Budaya' | 'Event';
+  quotaLeft: number;
+  accessToMeetingPoint: string[];
   summary: string;
   editorialIntro: string[];
   location: string;
@@ -35,6 +38,12 @@ export const packages: TravelPackage[] = [
   {
     slug: 'mandalika',
     title: 'Tiket Weekend Sirkuit Mandalika',
+    category: 'Event',
+    quotaLeft: 8,
+    accessToMeetingPoint: [
+      'Shuttle bus resmi dari Bandara Internasional Lombok (LOP) ke KEK Mandalika (~25 menit).',
+      'Tersedia area parkir terpadu dengan feeder gratis menuju gerbang tribun.',
+    ],
     summary:
       'Nikmati akhir pekan dengan menyaksikan balap motor internasional di Sirkuit Pertamina Mandalika dengan pemandangan pantai eksotis.',
     editorialIntro: [
@@ -109,6 +118,12 @@ export const packages: TravelPackage[] = [
   {
     slug: 'dewata',
     title: 'Desa Budaya Dewata',
+    category: 'Budaya',
+    quotaLeft: 6,
+    accessToMeetingPoint: [
+      'Penjemputan langsung di lobi hotel area Kuta, Seminyak, Sanur, atau Ubud.',
+      'Untuk tamu dari Bandara Ngurah Rai, tersedia opsi jemputan tambahan.',
+    ],
     summary:
       'Jelajahi sisi autentik Bali: tari tradisional, kerajinan perak, sawah terasering Ubud, hingga makan malam sunset.',
     editorialIntro: [
@@ -189,6 +204,12 @@ export const packages: TravelPackage[] = [
   {
     slug: 'komodo',
     title: 'Sailing Pulau Komodo',
+    category: 'Pantai',
+    quotaLeft: 4,
+    accessToMeetingPoint: [
+      'Berjarak 10 menit menggunakan taksi bandara/ojek online dari Bandara Komodo (LBJ) ke Pelabuhan Labuan Bajo.',
+      'Tersedia penjemputan gratis dari hotel area pusat Labuan Bajo pukul 08.30 WITA.',
+    ],
     summary:
       'Berlayar menyusuri Taman Nasional Komodo, snorkeling di Pink Beach, trekking Pulau Padar, dan bertemu komodo langsung.',
     editorialIntro: [
@@ -261,6 +282,12 @@ export const packages: TravelPackage[] = [
   {
     slug: 'pulau-pari',
     title: 'Sehari di Pulau Pari',
+    category: 'Pantai',
+    quotaLeft: 12,
+    accessToMeetingPoint: [
+      'Naik TransJakarta Koridor 5 atau KRL menuju Stasiun Jakarta Kota, lanjut ojek online ke Dermaga 16 Marina Ancol.',
+      'Kumpul di Dermaga 16 pukul 07.00 WIB untuk registrasi kapal cepat.',
+    ],
     summary:
       'Escape singkat dari hiruk-pikuk Jakarta ke pantai pasir putih, air jernih, dan snorkeling di Kepulauan Seribu.',
     editorialIntro: [
@@ -332,6 +359,12 @@ export const packages: TravelPackage[] = [
   {
     slug: 'merbabu',
     title: 'Trip Pendakian Gunung Merbabu',
+    category: 'Gunung',
+    quotaLeft: 5,
+    accessToMeetingPoint: [
+      'Dari Stasiun Solo Balapan atau Terminal Boyolali, lanjut travel/shuttle menuju Basecamp Selo (~1,5 jam).',
+      'Tersedia koordinasi carpool sesama peserta open-trip dari Yogyakarta & Solo.',
+    ],
     summary:
       'Nikmati sabana luas dan lautan awan Gunung Merbabu via jalur Suwanting atau Selo dengan logistik lengkap.',
     editorialIntro: [
